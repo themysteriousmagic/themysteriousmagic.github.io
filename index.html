@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gary | Magician & Mentalist</title>
+  <!-- Link to External Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =========================================
+       1. TOP NAVIGATION BAR (FIXED)
+       ========================================= -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">GARY<span class="accent-dot">.</span></a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#style-matcher">Style Matcher</a></li>
+          <li><a href="#performances">Live Performances</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="nav-shop-item">
+            <a href="https://www.ebay.com" target="_blank" rel="noopener noreferrer" class="nav-shop-link" aria-label="Visit Gary's eBay Shop" title="Visit eBay Shop">
+              <svg class="nav-shop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18"></path>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================
+         2. HOME SECTION (HERO BANNER)
+         ========================================= -->
+    <section id="home" class="hero-section">
+      <div class="container hero-content reveal">
+        <!-- Circular Male Profile Photo (200x200px) -->
+        <div class="avatar-wrapper">
+          <img 
+            src="images/unsplash1.jpg" 
+            alt="Portrait of Gary, Magician and Mentalist" 
+            class="profile-avatar"
+            width="200"
+            height="200"
+          >
+        </div>
+
+        <h1 class="hero-title">Gary</h1>
+        <p class="hero-tagline">Magician/Mentalist | Passionate about creating amazing, memorable experiences</p>
+
+        <!-- Brief Introduction (3-4 lines) -->
+        <p class="hero-intro">
+          Step into a world where perception bends and the impossible feels right within your reach. 
+          Through subtle psychological cues, sleight of hand, and interactive storytelling, every performance 
+          is crafted to spark genuine wonder and leave audiences questioning reality long after the final reveal.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#performances" class="btn btn-primary">Explore Performances</a>
+          <a href="#contact" class="btn btn-outline">Book an Experience</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         3. ABOUT ME SECTION
+         ========================================= -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">About Me</h2>
+          <div class="section-divider"></div>
+
+          <!-- Detailed Biography (~200 characters) -->
+          <p class="bio-text">
+            With over a decade of experience blending psychology and sleight of hand, Gary crafts bespoke mysteries for private galas, theaters, and corporate stages, turning fleeting moments into lifelong memories.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Skill Tags -->
+          <div class="about-block reveal reveal-delay-1">
+            <h3 class="subsection-title">Core Specialties</h3>
+            <ul class="tag-list">
+              <li class="tag">Mentalism</li>
+              <li class="tag">Close-up</li>
+              <li class="tag">Parlor magic</li>
+              <li class="tag">Audience-Interaction magic</li>
+            </ul>
+          </div>
+
+          <!-- Interests & Hobbies -->
+          <div class="about-block reveal reveal-delay-2">
+            <h3 class="subsection-title">Interests & Hobbies</h3>
+            <ul class="hobby-list">
+              <li>Watching movies</li>
+              <li>Fishing</li>
+              <li>Art</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         3.5. INTERACTIVE STYLE MATCHER SECTION
+         ========================================= -->
+    <section id="style-matcher" class="section matcher-section">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Interactive Style Matcher</h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">
+            Magic Performance Matching — Answer three simple questions to find the perfect magic performance style for your needs.
+          </p>
+        </div>
+
+        <div class="matcher-card reveal reveal-delay-1">
+          <!-- 3-Step Questionnaire View -->
+          <div id="matcherStepView">
+            <div class="matcher-meta">
+              <span class="matcher-step-label" id="matcherStepLabel">Question 01 / 03</span>
+              <div class="matcher-progress-track" aria-hidden="true">
+                <div class="matcher-progress-fill" id="matcherProgressFill"></div>
+              </div>
+            </div>
+
+            <h3 class="matcher-question" id="matcherQuestionText">What is the age range of your audience?</h3>
+
+            <div class="matcher-options" id="matcherOptionsList" role="radiogroup" aria-labelledby="matcherQuestionText"></div>
+
+            <div class="matcher-actions">
+              <button type="button" class="btn matcher-back-btn" id="matcherBackBtn" disabled>
+                ← Previous
+              </button>
+              <button type="button" class="btn btn-primary" id="matcherNextBtn">
+                Next Question →
+              </button>
+            </div>
+          </div>
+
+          <!-- Matching Results View -->
+          <div id="matcherResultView" class="matcher-result" hidden>
+            <span class="matcher-result-badge">Recommended Performance Style</span>
+            <h3 class="matcher-result-title" id="matcherResultTitle">Mentalism</h3>
+            <p class="matcher-result-desc" id="matcherResultDesc"></p>
+
+            <div class="matcher-summary" id="matcherSummaryPills"></div>
+
+            <div class="matcher-result-actions">
+              <button type="button" class="btn btn-secondary" id="matcherRetestBtn">Retest</button>
+              <a href="#contact" class="btn btn-primary" id="matcherBookStyleBtn">Book This Style →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         4. LIVE PERFORMANCE SECTION (PERFORMANCES)
+         ========================================= -->
+    <section id="performances" class="section performances-section">
+      <div class="container">
+        <div class="reveal">
+          <h2 class="section-title">Live Performances</h2>
+          <div class="section-divider"></div>
+          <p class="section-subtitle">Highlights, show notes, and behind-the-curtain reflections from recent engagements.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project Card 1 -->
+          <article class="project-card reveal reveal-delay-1">
+            <div class="card-image-wrapper">
+              <img 
+                src="images/unsplash2.jpg" 
+                alt="Whispers of the Mind show" 
+                class="card-image"
+              >
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Whispers of the Mind</h3>
+              <p class="card-description">
+                An intimate theater evening exploring memory, intuition, and silent influence with live audience participation throughout the night.
+              </p>
+              <a href="#contact" class="card-link" data-performance="Mentalism">Inquire About This Show →</a>
+            </div>
+          </article>
+
+          <!-- Project Card 2 -->
+          <article class="project-card reveal reveal-delay-2">
+            <div class="card-image-wrapper">
+              <img 
+                src="images/unsplash3.jpg"
+                alt="Close-up card magic performance" 
+                class="card-image"
+              >
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Velvet & Cards Gala</h3>
+              <p class="card-description">
+                High-impact close-up magic performed inches away from VIP guests during an exclusive charity dinner and cocktail reception.
+              </p>
+              <a href="#contact" class="card-link" data-performance="Close-Up / Strolling Magic">Inquire About This Show →</a>
+            </div>
+          </article>
+
+          <!-- Project Card 3 -->
+          <article class="project-card reveal reveal-delay-3">
+            <div class="card-image-wrapper">
+              <img 
+                src="images/unsplash4.jpg" 
+                alt="Parlor magic performance in a historic lounge" 
+                class="card-image"
+              >
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">The Parlor Enigma</h3>
+              <p class="card-description">
+                A bespoke 45-minute parlor show blending classic storytelling, locked predictions, and synchronized group experiments.
+              </p>
+              <a href="#contact" class="card-link" data-performance="Parlor Magic Experience">Inquire About This Show →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         5. CONTACT & INTERACTIVE BOOKING SECTION
+         ========================================= -->
+    <section id="contact" class="section contact-section">
+      <div class="container contact-container reveal">
+        <h2 class="section-title">Book an Experience</h2>
+        <div class="section-divider"></div>
+        <p class="contact-text">
+          Planning a private event, corporate gathering, or theater showcase? Check availability below or connect directly.
+        </p>
+
+        <!-- Interactive Booking Form Card -->
+        <div class="booking-card">
+          <!-- Update the opening form tag -->
+			<form id="bookingForm" class="booking-form" action="https://formsubmit.co/ajax/e13wic8h@robot.zapier.com" method="POST" novalidate>
+			  <!-- Optional FormSubmit helpers -->
+			  <input type="hidden" name="_subject" value="New Booking Inquiry - Gary Magic & Mentalism">
+			  <input type="hidden" name="_template" value="table">
+			  <input type="hidden" name="_captcha" value="true">
+			<!-- Honeypot field: hidden from human visitors, caught if bots fill it in -->
+			<div style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
+			  <label for="websiteUrl">Website</label>
+			  <input type="text" id="websiteUrl" name="_honey" tabindex="-1" autocomplete="off">
+			</div>
+			
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clientName">Your Name <span class="required">*</span></label>
+                <input type="text" id="clientName" name="clientName" maxlength="80" placeholder="e.g., Alex Morgan" required>
+                <span class="error-message" id="nameError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="clientEmail">Email Address <span class="required">*</span></label>
+                <input type="email" id="clientEmail" name="clientEmail" placeholder="alex@example.com" required>
+                <span class="error-message" id="emailError"></span>
+              </div>
+            </div>
+
+            <div class="form-row form-row-triple">
+              <div class="form-group">
+                <label for="eventDate">Event Date <span class="required">*</span></label>
+                <input type="date" id="eventDate" name="eventDate" required>
+                <span class="error-message" id="dateError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="eventTime">Event Time <span class="required">*</span></label>
+                <input type="time" id="eventTime" name="eventTime" required>
+                <span class="error-message" id="timeError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="guestCount">Estimated Guests</label>
+                <select id="guestCount" name="guestCount">
+                  <option value="Under 25 guests">Under 25 guests (Intimate)</option>
+                  <option value="25 - 75 guests" selected>25 – 75 guests</option>
+                  <option value="75 - 150 guests">75 – 150 guests</option>
+                  <option value="150+ guests">150+ guests (Gala / Theater)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="performanceStyle">Performance Style</label>
+              <select id="performanceStyle" name="performanceStyle">
+                <option value="Mentalism">Mentalism</option>
+                <option value="Close-Up / Strolling Magic">Close-Up / Strolling Magic</option>
+                <option value="Parlor Magic Experience">Parlor Magic Experience</option>
+                <option value="Custom Bespoke Event">Custom Bespoke Event</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="eventDetails">Event Details & Vision <span class="required">*</span></label>
+              <textarea id="eventDetails" name="eventDetails" rows="4" maxlength="1000" placeholder="Tell Gary about your venue, occasion, and the atmosphere you want to create..." required></textarea>
+              <span class="error-message" id="detailsError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+              Request Availability
+            </button>
+          </form>
+
+          <!-- Interactive Confirmation State (Hidden until submitted) -->
+          <div id="bookingConfirmation" class="booking-confirmation" hidden>
+            <div class="confirmation-icon" aria-hidden="true">✓</div>
+            <h3>Inquiry Received</h3>
+            <p id="confirmationMessage"></p>
+            <button type="button" class="btn btn-secondary" id="resetBookingBtn">Send Another Inquiry</button>
+          </div>
+        </div>
+
+        <!-- Direct Contact & Social Links -->
+        <div class="social-links">
+          <!-- Email Link with Icon -->
+          <a href="mailto:gary@example.com" class="social-link" aria-label="Send an email to Gary">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Email</span>
+          </a>
+
+          <!-- Instagram Link with Icon -->
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Visit Gary on Instagram">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <!-- Facebook Link with Icon -->
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Visit Gary on Facebook">
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+            <span>Facebook</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Gary Magic & Mentalism. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================
+       INTERACTIVE SCRIPTS (SCROLL REVEAL + STYLE MATCHER + BOOKING FORM)
+       ========================================= -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Scroll-Reveal Observer
+      const revealElements = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -40px 0px"
+        }
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
+
+      // 2. Pre-select Performance Style when clicking a Project Card link
+      const performanceSelect = document.getElementById("performanceStyle");
+      document.querySelectorAll(".card-link[data-performance]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const chosenStyle = link.getAttribute("data-performance");
+          if (performanceSelect && chosenStyle) {
+            performanceSelect.value = chosenStyle;
+          }
+        });
+      });
+
+      // 2.5. Interactive Style Matcher (3-Step Questionnaire)
+      const matcherSteps = [
+        {
+          label: "Question 01 / 03",
+          question: "What is the age range of your audience?",
+          options: ["21+", "17–20", "12–16", "11 or under"]
+        },
+        {
+          label: "Question 02 / 03",
+          question: "What is the setting or venue for the performance?",
+          options: ["Parlor/Small Stage", "Table-side/Restaurant/Bar", "Event space without tables, etc."]
+        },
+        {
+          label: "Question 03 / 03",
+          question: "How many people are in the audience?",
+          options: ["Under 25", "25–75", "75–150"]
+        }
+      ];
+
+      const styleProfiles = {
+        "Mentalism": {
+          bookingValue: "Mentalism",
+          description:
+            "Psychological mind-reading, predictions, and interactive group experiments tailored for older or mature audiences in focused gathering spaces."
+        },
+        "Close-Up / Strolling Magic": {
+          bookingValue: "Close-Up / Strolling Magic",
+          description:
+            "Sleight of hand and impossibilities happening inches away as Gary mingles table-to-table or through mingling guests—ideal for social rooms and mixers."
+        },
+        "Parlor Magic Experience": {
+          bookingValue: "Parlor Magic Experience",
+          description:
+            "A shared, storytelling-driven show blending classic wonder, audience participation, and visual magic suited to intimate-to-medium crowds and all ages."
+        }
+      };
+
+      let currentStep = 0;
+      const answers = [null, null, null];
+
+      const stepView = document.getElementById("matcherStepView");
+      const resultView = document.getElementById("matcherResultView");
+      const stepLabel = document.getElementById("matcherStepLabel");
+      const progressFill = document.getElementById("matcherProgressFill");
+      const questionText = document.getElementById("matcherQuestionText");
+      const optionsList = document.getElementById("matcherOptionsList");
+      const backBtn = document.getElementById("matcherBackBtn");
+      const nextBtn = document.getElementById("matcherNextBtn");
+      const resultTitle = document.getElementById("matcherResultTitle");
+      const resultDesc = document.getElementById("matcherResultDesc");
+      const summaryPills = document.getElementById("matcherSummaryPills");
+      const retestBtn = document.getElementById("matcherRetestBtn");
+      const bookStyleBtn = document.getElementById("matcherBookStyleBtn");
+
+      const computeRecommendedStyle = ([age, venue, size]) => {
+        if (
+          (age === "21+" || age === "17–20") &&
+          venue === "Parlor/Small Stage" &&
+          (size === "Under 25" || size === "25–75" || size === "75–150")
+        ) {
+          return "Mentalism";
+        }
+        if (
+          (age === "21+" || age === "17–20") &&
+          venue === "Table-side/Restaurant/Bar"
+        ) {
+          return "Mentalism";
+        }
+        if (
+          venue === "Table-side/Restaurant/Bar" ||
+          venue === "Event space without tables, etc."
+        ) {
+          return "Close-Up / Strolling Magic";
+        }
+        return "Parlor Magic Experience";
+      };
+
+      const renderMatcherStep = () => {
+        const stepData = matcherSteps[currentStep];
+        stepLabel.textContent = stepData.label;
+        progressFill.style.width = `${((currentStep + 1) / matcherSteps.length) * 100}%`;
+        questionText.textContent = stepData.question;
+        backBtn.disabled = currentStep === 0;
+        nextBtn.textContent = currentStep === matcherSteps.length - 1 ? "See Matching Style →" : "Next Question →";
+        nextBtn.disabled = !answers[currentStep];
+
+        optionsList.innerHTML = "";
+        stepData.options.forEach((option) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const isSelected = answers[currentStep] === option;
+          btn.className = `matcher-option-btn${isSelected ? " is-selected" : ""}`;
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", String(isSelected));
+          btn.textContent = option;
+
+          btn.addEventListener("click", () => {
+            answers[currentStep] = option;
+            renderMatcherStep();
+          });
+
+          optionsList.appendChild(btn);
+        });
+      };
+
+      const showMatcherResult = () => {
+        const recommendedName = computeRecommendedStyle(answers);
+        const profile = styleProfiles[recommendedName];
+
+        resultTitle.textContent = recommendedName;
+        resultDesc.textContent = profile.description;
+
+        summaryPills.innerHTML = "";
+        const labels = ["Audience Age", "Venue", "Audience Size"];
+        answers.forEach((val, idx) => {
+          const pill = document.createElement("span");
+          pill.className = "matcher-pill";
+          pill.textContent = `${labels[idx]}: ${val}`;
+          summaryPills.appendChild(pill);
+        });
+
+        if (performanceSelect) {
+          performanceSelect.value = profile.bookingValue;
+        }
+
+        stepView.hidden = true;
+        resultView.hidden = false;
+      };
+
+      backBtn.addEventListener("click", () => {
+        if (currentStep > 0) {
+          currentStep -= 1;
+          renderMatcherStep();
+        }
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (!answers[currentStep]) return;
+        if (currentStep < matcherSteps.length - 1) {
+          currentStep += 1;
+          renderMatcherStep();
+        } else {
+          showMatcherResult();
+        }
+      });
+
+      retestBtn.addEventListener("click", () => {
+        answers[0] = null;
+        answers[1] = null;
+        answers[2] = null;
+        currentStep = 0;
+        resultView.hidden = true;
+        stepView.hidden = false;
+        renderMatcherStep();
+      });
+
+      renderMatcherStep();
+
+      // 3. Interactive Booking Form Validation & Submission
+      const bookingForm = document.getElementById("bookingForm");
+	  const formLoadedAt = Date.now();
+      let hasInteracted = false;
+
+      bookingForm.addEventListener("pointerdown", () => {
+        hasInteracted = true;
+      });
+      bookingForm.addEventListener("keydown", () => {
+        hasInteracted = true;
+      });
+	  bookingForm.addEventListener("change", () => { 
+	    hasInteracted = true; 
+	  });
+      const confirmationBox = document.getElementById("bookingConfirmation");
+      const confirmationMessage = document.getElementById("confirmationMessage");
+      const resetBookingBtn = document.getElementById("resetBookingBtn");
+      const eventDateInput = document.getElementById("eventDate");
+      const eventTimeInput = document.getElementById("eventTime");
+
+      // Prevent selecting past dates
+      const today = new Date().toISOString().split("T")[0];
+      eventDateInput.setAttribute("min", today);
+
+      const showError = (inputId, errorId, message) => {
+        const input = document.getElementById(inputId);
+        const errorSpan = document.getElementById(errorId);
+        input.classList.add("input-error");
+        errorSpan.textContent = message;
+      };
+
+      const clearErrors = () => {
+        document.querySelectorAll(".input-error").forEach((el) => el.classList.remove("input-error"));
+        document.querySelectorAll(".error-message").forEach((el) => (el.textContent = ""));
+      };
+
+      const formatTime12Hour = (time24) => {
+        const [hoursStr, minutesStr] = time24.split(":");
+        let hours = parseInt(hoursStr, 10);
+        const period = hours >= 12 ? "PM" : "AM";
+        hours = hours % 12 || 12;
+        return `${hours}:${minutesStr} ${period}`;
+      };
+
+	  bookingForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearErrors();
+
+        const name = document.getElementById("clientName").value.trim();
+        const email = document.getElementById("clientEmail").value.trim();
+        const date = eventDateInput.value;
+        const time = eventTimeInput.value;
+        const guests = document.getElementById("guestCount").value;
+        const style = performanceSelect.value;
+        const details = document.getElementById("eventDetails").value.trim();
+        const honeypot = document.getElementById("websiteUrl").value.trim();
+
+        const elapsedSinceLoad = Date.now() - formLoadedAt;
+        const looksLikeBot = Boolean(honeypot) || !hasInteracted || elapsedSinceLoad < 3000;
+
+        // Silently fake success for bots so they don't get feedback or hit FormSubmit/Zapier
+        if (looksLikeBot) {
+          const formattedDate = date
+            ? new Date(date + "T00:00:00").toLocaleDateString(undefined, {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+              })
+            : "your selected date";
+          const formattedTime = time ? formatTime12Hour(time) : "your selected time";
+
+          confirmationMessage.innerHTML = `
+            Thank you, <strong>${name || "Guest"}</strong>. Your inquiry for a <strong>${style}</strong> 
+            (${guests}) on <strong>${formattedDate}</strong> at <strong>${formattedTime}</strong> has been sent. 
+            Gary will follow up at <strong>${email || "your email"}</strong> within 24 hours.
+          `;
+          bookingForm.hidden = true;
+          confirmationBox.hidden = false;
+          return;
+        }
+
+        let isValid = true;
+
+		const urlPattern = /(https?:\/\/|www\.)/i;
+        const domainPattern = /\b[a-z0-9-]+\.(com|net|org|io|co|xyz|info|biz|ai|gg|me)\b/i;
+        const spamKeywordPattern = /\b(search engine optimization|marketing agency|link building|backlinks?|crypto|casino|viagra|loans?|promos?)\b/i;
+        const digitPattern = /\d/;
+
+		if (!name) {
+          showError("clientName", "nameError", "Please enter your name.");
+          isValid = false;
+        } else if (
+          digitPattern.test(name) ||
+          urlPattern.test(name) ||
+          domainPattern.test(name) ||
+          spamKeywordPattern.test(name)
+        ) {
+          showError("clientName", "nameError", "Please enter a valid personal or event contact name.");
+          isValid = false;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email || !emailPattern.test(email)) {
+          showError("clientEmail", "emailError", "Please enter a valid email address.");
+          isValid = false;
+        }
+
+        if (!date) {
+          showError("eventDate", "dateError", "Please choose your preferred event date.");
+          isValid = false;
+        }
+
+        if (!time) {
+          showError("eventTime", "timeError", "Please choose an event time.");
+          isValid = false;
+        }
+
+        if (!details) {
+          showError("eventDetails", "detailsError", "Please share a few details about your event.");
+          isValid = false;
+        } else if (details.length < 20) {
+          showError("eventDetails", "detailsError", "Please share a bit more detail about your event (at least 20 characters).");
+          isValid = false;
+        } else if (urlPattern.test(details)) {
+          showError("eventDetails", "detailsError", "Please remove website links from your event details.");
+          isValid = false;
+        } else if (details.toLowerCase() === name.toLowerCase()) {
+          showError("eventDetails", "detailsError", "Please describe your event rather than repeating your name.");
+          isValid = false;
+        } else if (spamKeywordPattern.test(details)) {
+          showError("eventDetails", "detailsError", "Please keep event details focused on your booking request.");
+          isValid = false;
+		}
+
+        if (!isValid) return;
+
+        // Enforce 60-second submission cooldown via localStorage
+        const COOLDOWN_MS = 60 * 1000;
+        const lastSubmit = Number(localStorage.getItem("lastBookingSubmit") || 0);
+        const elapsed = Date.now() - lastSubmit;
+        if (elapsed < COOLDOWN_MS) {
+          const secondsLeft = Math.ceil((COOLDOWN_MS - elapsed) / 1000);
+          showError("eventDetails", "detailsError", `Please wait ${secondsLeft} seconds before sending another inquiry.`);
+          return;
+        }
+
+        const submitBtn = document.getElementById("submitBtn");
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+
+        try {
+          const response = await fetch(bookingForm.action, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              Name: name,
+              Email: email,
+              "Event Date": date,
+              "Event Time": formatTime12Hour(time),
+              "Estimated Guests": guests,
+              "Performance Style": style,
+              "Event Details": details,
+              _honey: honeypot,
+              _blacklist: "http://, https://, www., backlinks, search engine optimization, marketing agency, link building, crypto, casino, viagra, loan",
+              _subject: `New Booking Inquiry from ${name}`,
+              _template: "table"
+            })
+          });
+
+          const data = await response.json();
+          if (!response.ok || data.success === "false" || data.success === false) {
+            throw new Error(data.message || "Could not send inquiry.");
+          }
+
+          localStorage.setItem("lastBookingSubmit", String(Date.now()));
+
+          const formattedDate = new Date(date + "T00:00:00").toLocaleDateString(undefined, {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+          });
+          const formattedTime = formatTime12Hour(time);
+
+          confirmationMessage.innerHTML = `
+            Thank you, <strong>${name}</strong>. Your inquiry for a <strong>${style}</strong> 
+            (${guests}) on <strong>${formattedDate}</strong> at <strong>${formattedTime}</strong> has been sent. 
+            Gary will follow up at <strong>${email}</strong> within 24 hours.
+          `;
+
+          bookingForm.hidden = true;
+          confirmationBox.hidden = false;
+        } catch (error) {
+          showError("eventDetails", "detailsError", "Something went wrong sending your inquiry. Please try again.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Request Availability";
+        }
+      });
+	  
+      resetBookingBtn.addEventListener("click", () => {
+        bookingForm.reset();
+        clearErrors();
+        confirmationBox.hidden = true;
+        bookingForm.hidden = false;
+      });
+    });
+  </script>
+
+</body>
+</html>
