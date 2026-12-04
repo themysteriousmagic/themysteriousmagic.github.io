@@ -132,6 +132,7 @@ a {
 }
 
 .nav-links {
+  position: relative;
   list-style: none;
   display: flex;
   align-items: center;
@@ -166,10 +167,10 @@ a {
   width: 100%;
 }
 
-/* Positioned directly over the red dot in the right header margin */
+/* Anchored relative to .nav-links so Contact doesn't move and spacing stays identical on any monitor */
 .nav-shop-item {
   position: absolute;
-  right: 9.5%;
+  left: calc(100% + 3.25rem);
   top: 50%;
   transform: translateY(-50%);
   margin-left: 0;
@@ -864,6 +865,16 @@ a {
 /* =========================================
    RESPONSIVE MEDIA QUERIES
    ========================================= */
+@media (max-width: 960px) {
+  .nav-shop-item {
+    position: static;
+    left: auto;
+    top: auto;
+    transform: none;
+    margin-left: 0.5rem;
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --nav-height: 104px;
